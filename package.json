@@ -1,7 +1,7 @@
 {
   "name": "ai-assetra",
-  "version": "0.1.0",
-  "description": "Assetra integration: asset search, upload, download and management.",
+  "version": "0.0.0",
+  "description": "Assetra tools: search, download, publish and manage 3D models in the shared library.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -12,34 +12,45 @@
       "import": "./dist/index.js"
     }
   },
+  "sideEffects": false,
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
-  "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "prepublishOnly": "npm run build"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IT-Kamianets/ai-assetra.git"
+  },
+  "homepage": "https://ai.itkamianets.com/packages/ai-assetra",
+  "bugs": {
+    "url": "https://github.com/IT-Kamianets/ai-assetra/issues"
   },
   "keywords": [
     "assetra",
-    "assets",
-    "ai"
+    "3d",
+    "models",
+    "agent",
+    "ai",
+    "tools",
+    "itkamianets",
+    "ai-itkp"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/IT-Kamianets/ai-assetra.itkamianets.com.git"
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
-  "bugs": {
-    "url": "https://github.com/IT-Kamianets/ai-assetra.itkamianets.com/issues"
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && node --test \"test/**/*.test.js\"",
+    "prepublishOnly": "npm test"
   },
-  "homepage": "https://github.com/IT-Kamianets/ai-assetra.itkamianets.com#readme",
   "devDependencies": {
-    "typescript": "^5.6.0",
-    "@types/node": "^22.0.0"
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
   }
 }
