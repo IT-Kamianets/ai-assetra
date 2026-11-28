@@ -10,15 +10,41 @@ The framework documentation is the source of truth for what this package does:
 - Architecture: https://ai.itkamianets.com/docs/architecture
 - Security: https://ai.itkamianets.com/docs/security
 
-Status: initialized. `src/index.ts` only exports `packageName`; the planned API is in `README.md`.
+Status: 0.1.0. `assetra.search`, `assetra.get`, `assetra.download` and `assetra.upload` work, tested
+against a fake Assetra (`test/fake-assetra.js`). Search and get were tried read-only against the live API;
+download and upload were not tried live. Upload needs an admin Firebase ID token from the host.
+
+## Source map
+
+| File | What it holds |
+|---|---|
+| `src/tools.ts` | `assetraTools()`: the four tools, search filters, output lines, upload flow, `parseId`. |
+| `src/client.ts` | `AssetraClient` on `fetch`: library models and collections, catalog assets through Firestore REST, upload, create model, download; `AssetraError`, `fromFields`, defaults. |
+| `src/paths.ts` | `insideCwd`, `folderInsideCwd`, `safeFileName`: keeps files inside the agent's folder, links included. |
+| `test/fake-assetra.js` | The fake API as an injected `fetch`, with the real answer shapes. |
+
+## Where the real API is defined
+
+Read these before changing the client; do not change them from here.
+
+- `it.webart.work/server/assetra/api.js` (workspace: `frameworks/it.webart.work`): `/api/assetra/*` routes,
+  field limits (`MODEL_FIELDS`), who may do what. Models and collections are public to read, admin to write;
+  `asset` and `project` routes need a sign-in.
+- `it.webart.work/server/cloudflare/api.js`: `/api/cloudflare/upload-base64` and `DELETE /api/cloudflare/:id`,
+  which need a Firebase ID token.
+- `3d/assetra.itkamianets.com`: `firestore.rules` (public read of `models`, `assets`, `collections`),
+  `src/environments/environment.prod.ts` (API url, Firebase web config, upload container),
+  `src/app/feature/user-models/user-models.service.ts` (model record, 7 MB / 2 MB limits),
+  `src/app/feature/catalog/catalog.interface.ts` (`Product`, the catalog asset), `src/app/feature/cloud/cloud.ts`.
+- `3d/3d-unity-assetra`: `Runtime/AssetraClient.cs` and `Runtime/AssetraTypes.cs` (the same API from Unity),
+  `Editor/AssetraPush.cs` (upload then create model), `Editor/AssetraAuth.cs` (Google sign-in with PKCE).
 
 ## Stack and commands
 
 - Node.js 24 LTS, TypeScript 7, ESM only, as few runtime dependencies as possible.
-- `npm test` builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/`.
+- `npm test` builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/` and never use the network.
 - CI (`.github/workflows/ci.yml`) runs `npm test` on every push to `master` and on pull requests.
-- Release: set `version` in `package.json`, push an annotated tag `vX.Y.Z`, create a GitHub release with
-  notes. `.github/workflows/publish.yml` publishes to npm with provenance when the `NPM_TOKEN` secret exists.
+- Do not publish, tag or create releases: the owner releases. `ai-core` comes from `github:IT-Kamianets/ai-core`.
 
 ## Framework rules
 
@@ -31,14 +57,19 @@ Status: initialized. `src/index.ts` only exports `packageName`; the planned API 
 
 ## Rules for this package
 
-- Uploading publishes content, so it needs the user's approval.
-- The user's Assetra credentials stay on the agent host and are never returned to the model.
+- Uploading publishes content, so it needs the user's approval (`access: ['publish']` with a `summary`).
+- Downloading writes into the project (`access: ['write']`); never outside the agent's folder, never over an existing file unless asked.
+- The user's Assetra credentials stay on the agent host and are never returned to the model, not even in errors.
 - Searching and downloading work without an account.
+- Use only endpoints the Assetra code above really has; keep `test/fake-assetra.js` in step with them.
+- Keep tool output compact: one line per search result.
 
 ## Next steps
 
-- Search and download.
-- Upload with metadata.
+- Try download and upload against the live Assetra with a real admin token.
+- Uploads above 7 MB through `/api/cloudflare/upload-intent` (direct upload).
+- Non-admin uploads (the site writes Firestore `models` with the Firebase SDK under the user's rules).
+- Projects and placeholders (`/api/assetra/project`): list what a game still needs and fill a placeholder.
 - Manage the user's own models.
 - Find a model and place it in the scene together with `ai-unity`.
 
