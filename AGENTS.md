@@ -27,7 +27,7 @@ download and upload were not tried live. Upload needs an admin Firebase ID token
 
 Read these before changing the client; do not change them from here.
 
-- `it.webart.work/server/assetra/api.js` (workspace: `frameworks/it.webart.work`): `/api/assetra/*` routes,
+- `it.webart.work/server/assetra/api.js` (workspace: `frameworks/api/it.webart.work`): `/api/assetra/*` routes,
   field limits (`MODEL_FIELDS`), who may do what. Models and collections are public to read, admin to write;
   `asset` and `project` routes need a sign-in.
 - `it.webart.work/server/cloudflare/api.js`: `/api/cloudflare/upload-base64` and `DELETE /api/cloudflare/:id`,
