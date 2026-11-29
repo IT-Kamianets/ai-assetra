@@ -1,6 +1,6 @@
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { basename, extname, relative, sep } from 'node:path';
-import { defineTool, type Tool, type ToolOutput } from 'ai-core';
+import { defineTool, type Tool, type ToolOutput } from '@wawjs/ai-core';
 import {
 	AssetraClient,
 	AssetraError,

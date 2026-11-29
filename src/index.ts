@@ -26,4 +26,4 @@ export {
 export { insideCwd, folderInsideCwd, isInside, safeFileName } from './paths.js';
 
 /** The npm name of this package. */
-export const packageName = 'ai-assetra';
+export const packageName = '@wawjs/ai-assetra';

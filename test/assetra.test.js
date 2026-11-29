@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, writeFile, symlink, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createAgent } from 'ai-core';
-import { scriptedProvider, textStep, toolStep } from 'ai-core/testing';
+import { createAgent } from '@wawjs/ai-core';
+import { scriptedProvider, textStep, toolStep } from '@wawjs/ai-core/testing';
 import { assetraTools, parseId, fromFields, packageName } from '../dist/index.js';
 import { fakeAssetra, toFields, API } from './fake-assetra.js';
 

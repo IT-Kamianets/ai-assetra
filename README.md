@@ -33,16 +33,16 @@ are searched.
 Not on npm yet. Depend on the repository:
 
 ```bash
-npm install github:IT-Kamianets/ai-assetra
+npm install @wawjs/ai-assetra
 ```
 
-Requires Node.js 24 and [`ai-core`](https://github.com/IT-Kamianets/ai-core).
+Requires Node.js 24 and [`@wawjs/ai-core`](https://github.com/IT-Kamianets/ai-core).
 
 ## Use it
 
 ```ts
-import { createAgent } from 'ai-core';
-import { assetraTools } from 'ai-assetra';
+import { createAgent } from '@wawjs/ai-core';
+import { assetraTools } from '@wawjs/ai-assetra';
 
 const agent = createAgent({
 	name: 'my-agent',
