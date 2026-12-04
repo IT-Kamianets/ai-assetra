@@ -1,6 +1,6 @@
 {
   "name": "@wawjs/ai-assetra",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Assetra tools: search, download, publish and manage 3D models in the shared library.",
   "license": "MIT",
   "type": "module",
@@ -54,6 +54,6 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@wawjs/ai-core": "^0.3.0"
+    "@wawjs/ai-core": "^0.3.0 || ^0.4.0"
   }
 }
