@@ -4,9 +4,9 @@
 [IT Kamianets AI Framework](https://ai.itkamianets.com) (AI ITKP): search, inspect, download and publish
 3D models of the shared library. Layer **Integrations**.
 
-> Status: **0.1.0**. Search, metadata, download and upload work and are tested against a fake Assetra
+> Status: **0.1.1**, on npm as `@wawjs/ai-assetra`. Search, metadata, download and upload work and are tested against a fake Assetra
 > (`test/fake-assetra.js`). Search and metadata were also tried read-only against the live Assetra.
-> Upload works only with an admin sign-in token provided by the host (see below). Not published to npm.
+> Upload works only with an admin sign-in token provided by the host (see below).
 
 Assetra is the shared library of 3D models used by IT Kamianets games. With `ai-assetra` an agent finds a
 model for what the user describes, downloads it into the project, and publishes new models with their
@@ -30,7 +30,6 @@ are searched.
 
 ## Install
 
-Not on npm yet. Depend on the repository:
 
 ```bash
 npm install @wawjs/ai-assetra

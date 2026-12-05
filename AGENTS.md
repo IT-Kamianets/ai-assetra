@@ -10,7 +10,7 @@ The framework documentation is the source of truth for what this package does:
 - Architecture: https://ai.itkamianets.com/docs/architecture
 - Security: https://ai.itkamianets.com/docs/security
 
-Status: 0.1.0. `assetra.search`, `assetra.get`, `assetra.download` and `assetra.upload` work, tested
+Status: 0.1.1 (on npm as `@wawjs/ai-assetra`). `assetra.search`, `assetra.get`, `assetra.download` and `assetra.upload` work, tested
 against a fake Assetra (`test/fake-assetra.js`). Search and get were tried read-only against the live API;
 download and upload were not tried live. Upload needs an admin Firebase ID token from the host.
 
