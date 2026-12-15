@@ -97,6 +97,12 @@ npm install
 npm test   # builds and runs node --test against a fake Assetra (test/fake-assetra.js), no network
 ```
 
+## Contributing
+
+Every change ships through a pull request with a changeset. Merging the "chore(release): publish" pull
+request that Changesets opens publishes to npm with provenance. See [CONTRIBUTING.md](CONTRIBUTING.md). For
+coding agents, see [AI.md](AI.md); breaking changes are in [BREAKING.md](BREAKING.md).
+
 ## License
 
 MIT
