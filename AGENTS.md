@@ -44,7 +44,7 @@ Read these before changing the client; do not change them from here.
 - Node.js 24 LTS, TypeScript 7, ESM only, as few runtime dependencies as possible.
 - `npm test` builds `src/` to `dist/` and runs `node --test` on `test/**/*.test.js`. Tests import from `dist/` and never use the network.
 - CI (`.github/workflows/ci.yml`) runs `npm test` on every push to `master` and on pull requests, plus the changeset check, a release dry run and the pkg.pr.new preview.
-- Published to npm as `@wawjs/ai-assetra` only from pull requests (Changesets, trusted publishing); see "Pull requests and releases". `ai-core` comes from npm (`^0.3.0 || ^0.4.0`).
+- Published to npm as `@wawjs/ai-assetra` only from pull requests (Changesets, trusted publishing); see "Pull requests and releases". `ai-core` comes from npm at an exact version (`"@wawjs/ai-core": "0.4.2"`): exact versions only, never `^`, `~` or `||`, and `.npmrc` has `save-exact=true` (owner decision 2026-12-20).
 
 ## Framework rules
 
