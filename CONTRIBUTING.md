@@ -51,5 +51,6 @@ for the next major or is made backward compatible first; list it in `BREAKING.md
 
 ## Dependencies
 
-Our own packages (`@wawjs/*`) are `dependencies` with a caret range. Update one with
-`npm install @wawjs/<package>@latest` in a pull request with a changeset, after npm serves the new version.
+Our own packages (`@wawjs/*`) are `dependencies` at exact versions (owner decision 2026-12-20): never `^`, `~` or `||`,
+and `.npmrc` has `save-exact=true`. Update one with `npm install @wawjs/<package>@<version>` in a pull request with a
+changeset, after npm serves the new version.
