@@ -1,5 +1,11 @@
 # @wawjs/ai-assetra
 
+## 0.1.4
+
+### Patch Changes
+
+- [#5](https://github.com/IT-Kamianets/ai-assetra/pull/5) [`09db599`](https://github.com/IT-Kamianets/ai-assetra/commit/09db5993f316db04c5e0b820cab89a8bdac4b5e0) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - Uses `@wawjs/ai-core` 0.5.0, so an agent installs one copy of ai-core and tools get the turn's approver (`context.approve`).
+
 ## 0.1.3
 
 ### Patch Changes
